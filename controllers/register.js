@@ -5,7 +5,7 @@ const handleRegister = (req, res, db, bcrypt)=> {
     }
     const hash = bcrypt.hashSync(password);
     db.transaction(trx => {
-        trx.insert({
+        return trx.insert({
             hash: hash,
             email: email
         })
@@ -19,13 +19,10 @@ const handleRegister = (req, res, db, bcrypt)=> {
                 name: name,
                 joined: new Date()
             })
-            .then(user => {
-                res.json(user[0])
-            })
         })
-        .then(trx.commit)
-        .catch(trx.rollback)
     })
+    // Runs after the commit, so a failed commit is not reported as registered
+    .then(user => res.json(user[0]))
     .catch(err => res.status(400).json('Unable to register'))
 }
 

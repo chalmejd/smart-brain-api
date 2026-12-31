@@ -8,6 +8,7 @@ import handleRegister from './controllers/register.js'
 import handleSignIn from './controllers/signin.js';
 import handleImage from './controllers/image.js';
 import handleProfile from './controllers/profile.js';
+import handleImageUrl from './controllers/imageUrl.js';
 
 const db = knex({
     client: 'pg',
@@ -36,8 +37,11 @@ app.post('/register', (req, res) => { handleRegister(req, res, db, bcrypt) });
 
 app.put('/image', (req, res) => { handleImage(req, res, db) });
 
+app.post('/imageurl', (req, res) => { handleImageUrl(req, res, process.env.CLARIFAI_PAT) });
+
 app.get('/profile/:id', (req, res) => { handleProfile(req, res, db) });
 
-app.listen(3000, ()=> {
-    console.log('App is running on Port: 3000');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, ()=> {
+    console.log(`App is running on Port: ${PORT}`);
 })

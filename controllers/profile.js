@@ -1,6 +1,7 @@
 const handleProfile= (req, res, db)=> {
     const { id } = req.params;
-    db.select('*').from('users').where({
+    // No email here: anyone can call this route with any id
+    db.select('id', 'name', 'entries', 'joined').from('users').where({
         id: id
     })
     .then(user => {
